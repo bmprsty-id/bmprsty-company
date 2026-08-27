@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>BMPRSTY — Building digital things.</title>
+    
+    <!-- Scripts & Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = { darkMode: 'class' }
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hover-link-trace { position: relative; }
+        .hover-link-trace::after {
+            content: ''; position: absolute; width: 0; height: 1px;
+            bottom: -2px; left: 0; background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+        .hover-link-trace:hover::after { width: 100%; }
+
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+        .floating-logo { animation: float 5s ease-in-out infinite; }
+        
+        .no-scroll { overflow: hidden; height: 100vh; }
+        [data-aos] { pointer-events: none; }
+        .aos-animate { pointer-events: auto; }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50 antialiased transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-[100] bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-all">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center group">
+                <img src="src/assets/images/Asset 2601.png" alt="BMPRSTY Logo" class="h-7 w-auto transition-transform group-hover:scale-105 dark:brightness-200">
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <div class="flex items-center space-x-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <a href="index.html" class="hover-link-trace text-slate-900 dark:text-white font-semibold border-b-2 border-slate-900 dark:border-white pb-1" data-en="Home" data-id="Beranda">Home</a>
+                    <a href="work.html" class="hover-link-trace hover:text-slate-900 dark:hover:text-white" data-en="Work" data-id="Karya">Work</a>
+                    <a href="services.html" class="hover-link-trace hover:text-slate-900 dark:hover:text-white" data-en="Services" data-id="Layanan">Services</a>
+                    <a href="pricing.html" class="hover-link-trace hover:text-slate-900 dark:hover:text-white" data-en="Pricing" data-id="Harga">Pricing</a>
+                    <a href="about.html" class="hover-link-trace hover:text-slate-900 dark:hover:text-white" data-en="About" data-id="Tentang">About</a>
+                    <a href="contact.html" class="hover-link-trace hover:text-slate-900 dark:hover:text-white" data-en="Contact" data-id="Kontak">Contact</a>
+                </div>
+                <div class="h-4 w-[1px] bg-slate-200 dark:bg-slate-800"></div>
+                <div class="flex items-center space-x-4">
+                    <button id="langToggle" class="text-[10px] font-bold uppercase text-slate-400 hover:text-slate-900 dark:hover:text-white transition">ID</button>
+                    <button id="themeToggle" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition">
+                        <svg id="sunIcon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
+                        <svg id="moonIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="flex md:hidden items-center space-x-4">
+                <button id="mobileThemeToggle" class="text-slate-500 dark:text-slate-400">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                </button>
+                <button id="mobile-menu-btn" class="text-slate-900 dark:text-white">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white dark:bg-slate-950 z-[150] translate-x-full transition-transform duration-500 md:hidden flex flex-col h-screen">
+            <div class="flex justify-between items-center px-8 h-24 border-b dark:border-slate-800">
+                <img src="src/assets/images/Asset 2601.png" class="h-6 w-auto dark:brightness-200">
+                <button id="close-menu" class="text-slate-900 dark:text-white p-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="flex flex-col px-10 pt-12 space-y-7 overflow-y-auto">
+                <a href="index.html" class="text-5xl font-bold italic tracking-tighter dark:text-white underline decoration-slate-200" data-en="Home." data-id="Beranda.">Home.</a>
+                <a href="work.html" class="text-5xl font-bold italic tracking-tighter dark:text-white" data-en="Work." data-id="Karya.">Work.</a>
+                <a href="services.html" class="text-5xl font-bold italic tracking-tighter dark:text-white" data-en="Services." data-id="Layanan.">Services.</a>
+                <a href="pricing.html" class="text-5xl font-bold italic tracking-tighter dark:text-white" data-en="Pricing." data-id="Harga.">Pricing.</a>
+                <a href="about.html" class="text-5xl font-bold italic tracking-tighter dark:text-white" data-en="About." data-id="Tentang.">About.</a>
+                <a href="contact.html" class="text-5xl font-bold italic tracking-tighter dark:text-white" data-en="Contact." data-id="Kontak.">Contact.</a>
+                
+                <div class="pt-10 border-t dark:border-slate-800 flex items-center space-x-6">
+                    <button class="text-2xl font-bold dark:text-white" onclick="setLang('en')">EN</button>
+                    <div class="w-[1px] h-8 bg-slate-200 dark:bg-slate-800"></div>
+                    <button class="text-2xl font-bold text-slate-300 dark:text-slate-700" onclick="setLang('id')">ID</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section class="pt-48 pb-24 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-up" data-aos-duration="1200">
+                <div class="inline-flex items-center space-x-2 bg-slate-100 dark:bg-slate-900 px-3 py-1 rounded-full mb-8">
+                    <span class="w-2 h-2 bg-slate-400 rounded-full animate-pulse"></span>
+                    <span class="text-xs font-bold tracking-widest uppercase text-slate-500">Web · Data · AI</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tighter leading-[0.95] mb-8" data-en="Building digital things that help businesses grow." data-id="Membangun produk digital yang membantu bisnis berkembang.">Building digital things that help businesses grow.</h1>
+                <p class="text-xl text-slate-500 dark:text-slate-400 max-w-xl mb-12 leading-relaxed" data-en="We design and build digital solutions across Web, Data, and AI for businesses ready to move forward." data-id="Kami merancang dan membangun solusi digital berbasis Web, Data, dan AI untuk bisnis yang siap melangkah maju.">We design and build digital solutions across Web, Data, and AI for businesses ready to move forward.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="contact.html" class="bg-slate-900 dark:bg-white dark:text-slate-900 text-white px-8 py-4 rounded-xl font-medium text-center hover:shadow-2xl transition-all active:scale-95" data-en="Start a Project" data-id="Mulai Proyek">Start a Project</a>
+                    <a href="work.html" class="border border-slate-200 dark:border-slate-800 px-8 py-4 rounded-xl font-medium text-center hover:bg-slate-50 dark:hover:bg-slate-900 transition active:scale-95" data-en="View Our Work" data-id="Lihat Karya">View Our Work</a>
+                </div>
+            </div>
+            <div class="hidden lg:flex justify-end" data-aos="fade-left" data-aos-duration="1500">
+                <img src="src/assets/images/Asset 2401.png" class="floating-logo w-full max-w-md dark:brightness-125 transition-all">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Intro -->
+    <section class="py-24 bg-slate-50 dark:bg-slate-900/50 px-6 border-y border-slate-100 dark:border-slate-800" data-aos="fade-up">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-medium tracking-tight mb-8 text-slate-400" data-en="Digital shouldn't be complicated." data-id="Digital seharusnya tidak rumit.">Digital shouldn't be complicated.</h2>
+            <p class="text-2xl md:text-5xl text-slate-900 dark:text-white leading-tight max-w-5xl font-semibold" data-en="BMPRSTY helps businesses turn ideas, problems, and opportunities into simple digital solutions that work." data-id="BMPRSTY membantu bisnis mengubah ide, masalah, dan peluang menjadi solusi digital sederhana yang berfungsi.">
+                BMPRSTY helps businesses turn <span class="italic font-light">ideas</span>, <span class="italic font-light">problems</span>, and <span class="italic font-light">opportunities</span> into simple digital solutions that work.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 3: Services Preview -->
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <p class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-12" data-aos="fade-right" data-en="What we build" data-id="Apa yang kami bangun">What we build</p>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-1 w-12 bg-slate-900 dark:bg-white mb-6 group-hover:w-full transition-all duration-500"></div>
+                    <h3 class="text-2xl font-bold mb-4 italic">WEB</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed" data-en="Websites and web applications designed around your business goals." data-id="Situs web dan aplikasi web yang dirancang sesuai tujuan bisnis Anda.">Websites and web applications designed around your business goals.</p>
+                    <a href="services.html#web" class="font-bold text-sm uppercase tracking-wider hover:text-slate-400 transition" data-en="Explore Web →" data-id="Jelajahi Web →">Explore Web →</a>
+                </div>
+                <div class="group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-1 w-12 bg-slate-900 dark:bg-white mb-6 group-hover:w-full transition-all duration-500"></div>
+                    <h3 class="text-2xl font-bold mb-4 italic">DATA</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed" data-en="Turn business data into clear insights and better decisions." data-id="Ubah data bisnis menjadi wawasan yang jelas dan keputusan yang lebih baik.">Turn business data into clear insights and better decisions.</p>
+                    <a href="services.html#data" class="font-bold text-sm uppercase tracking-wider hover:text-slate-400 transition" data-en="Explore Data →" data-id="Jelajahi Data →">Explore Data →</a>
+                </div>
+                <div class="group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-1 w-12 bg-slate-900 dark:bg-white mb-6 group-hover:w-full transition-all duration-500"></div>
+                    <h3 class="text-2xl font-bold mb-4 italic">AI</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed" data-en="Automate repetitive work and build smarter business workflows." data-id="Otomatiskan pekerjaan berulang dan bangun alur kerja bisnis yang lebih cerdas.">Automate repetitive work and build smarter business workflows.</p>
+                    <a href="services.html#ai" class="font-bold text-sm uppercase tracking-wider hover:text-slate-400 transition" data-en="Explore AI →" data-id="Jelajahi AI →">Explore AI →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Selected Work -->
+    <section class="py-32 bg-slate-900 text-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4" data-aos="fade-up">
+                <div>
+                    <p class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-4" data-en="Selected work" data-id="Karya terpilih">Selected work</p>
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight italic leading-none" data-en="A few things we've built." data-id="Beberapa hal yang kami bangun.">A few things we've built.</h2>
+                </div>
+                <a href="work.html" class="text-slate-400 hover:text-white transition" data-en="View all work →" data-id="Lihat semua karya →">View all work →</a>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <a href="work.html" class="group" data-aos="zoom-in-up" data-aos-delay="100">
+                    <div class="aspect-video bg-slate-800 rounded-3xl mb-6 overflow-hidden relative border border-slate-700">
+                        <img src="src/assets/images/work/smart_warung.png" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition duration-700">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Smart Warung</h3>
+                    <p class="text-slate-400" data-en="Web App · Digital POS System" data-id="Aplikasi Web · Sistem Kasir Digital">Web App · Digital POS System</p>
+                </a>
+                <a href="work.html" class="group" data-aos="zoom-in-up" data-aos-delay="200">
+                    <div class="aspect-video bg-slate-800 rounded-3xl mb-6 overflow-hidden relative border border-slate-700">
+                        <img src="src/assets/images/work/dashboard_profit.png" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition duration-700">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-white">Insight Dashboard</h3>
+                    <p class="text-slate-400" data-en="Data · Analytics Solutions" data-id="Data · Solusi Analitik">Data · Analytics Solutions</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Final CTA -->
+    <section class="py-40 px-6 text-center" data-aos="fade-up">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl md:text-8xl font-bold tracking-tighter mb-8 leading-[0.85]" data-en="Have something worth building?" data-id="Punya sesuatu yang layak dibangun?">Have something worth building?</h2>
+            <p class="text-xl text-slate-500 dark:text-slate-400 mb-12 max-w-xl mx-auto" data-en="Let's turn your idea into something real. We are ready when you are." data-id="Mari ubah ide Anda menjadi nyata. Kami siap saat Anda siap.">Let's turn your idea into something real. We are ready when you are.</p>
+            <a href="contact.html" class="inline-block bg-slate-900 dark:bg-white dark:text-slate-900 text-white px-12 py-5 rounded-full text-lg font-medium hover:scale-105 transition-transform shadow-2xl" data-en="Let's Talk →" data-id="Mari Bicara →">Let's Talk →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 dark:bg-slate-900/50 py-24 px-6 border-t border-slate-100 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <img src="src/assets/images/Asset 2601.png" alt="BMPRSTY" class="h-10 w-auto mb-8 dark:brightness-200">
+                <p class="text-slate-500 dark:text-slate-400 max-w-xs mb-8 leading-relaxed" data-en="Digital solutions for growing businesses. Building digital things." data-id="Solusi digital untuk bisnis yang berkembang. Membangun produk digital.">Digital solutions for growing businesses. Building digital things.</p>
+                <div class="flex items-center space-x-5 text-slate-400">
+                    <a href="https://www.instagram.com/bmprsty.id/" target="_blank" class="hover:text-slate-900 dark:hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@bmprsty.id" target="_blank" class="hover:text-slate-900 dark:hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/bmprsty-id-802a17431" target="_blank" class="hover:text-slate-900 dark:hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase text-xs tracking-widest mb-6 text-slate-900 dark:text-white" data-en="Navigation" data-id="Navigasi">Navigation</h4>
+                <ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400 font-medium">
+                    <li><a href="index.html" class="hover:text-slate-900 dark:hover:text-white" data-en="Home" data-id="Beranda">Home</a></li>
+                    <li><a href="work.html" class="hover:text-slate-900 dark:hover:text-white" data-en="Work" data-id="Karya">Work</a></li>
+                    <li><a href="services.html" class="hover:text-slate-900 dark:hover:text-white" data-en="Services" data-id="Layanan">Services</a></li>
+                    <li><a href="pricing.html" class="hover:text-slate-900 dark:hover:text-white" data-en="Pricing" data-id="Harga">Pricing</a></li>
+                    <li><a href="about.html" class="hover:text-slate-900 dark:hover:text-white" data-en="About" data-id="Tentang">About</a></li>
+                    <li><a href="contact.html" class="hover:text-slate-900 dark:hover:text-white" data-en="Contact" data-id="Kontak">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase text-xs tracking-widest mb-6 text-slate-900 dark:text-white" data-en="Inquiry" data-id="Kontak">Inquiry</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 font-medium" data-en="Ready to start a project?" data-id="Siap mulai proyek?">Ready to start a project?</p>
+                <a href="mailto:bmprstyid@gmail.com" class="text-lg font-bold text-slate-900 dark:text-white hover:underline transition underline-offset-4">bmprstyid@gmail.com</a>
+                <div class="mt-8">
+                    <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2" data-en="Based in" data-id="Berbasis di">Based in</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-medium tracking-tight">Surakarta, Indonesia</p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center text-[10px] text-slate-400 uppercase tracking-[0.2em]">
+            <p>© 2026 BMPRSTY. ALL RIGHTS RESERVED.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0 italic font-medium"><span>Building Less.</span><span>Solve More.</span></div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100, easing: 'ease-in-out-cubic' });
+
+        // --- THEME LOGIC ---
+        const themeToggles = [document.getElementById('themeToggle'), document.getElementById('mobileThemeToggle')];
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        function updateIcons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            sunIcon.classList.toggle('hidden', !isDark);
+            moonIcon.classList.toggle('hidden', isDark);
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            updateIcons();
+        }
+
+        themeToggles.forEach(btn => btn?.addEventListener('click', toggleTheme));
+        updateIcons();
+
+        // --- LANGUAGE LOGIC ---
+        let currentLang = localStorage.getItem('lang') || 'en';
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            updateContent();
+        }
+        function updateContent() {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${currentLang}`);
+            });
+            document.getElementById('langToggle').innerText = currentLang === 'en' ? 'ID' : 'EN';
+        }
+        document.getElementById('langToggle').addEventListener('click', () => setLang(currentLang === 'en' ? 'id' : 'en'));
+        updateContent();
+
+        // --- MOBILE MENU LOGIC ---
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu');
+        const menu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            menu.classList.remove('translate-x-full');
+            document.body.classList.add('no-scroll');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            menu.classList.add('translate-x-full');
+            document.body.classList.remove('no-scroll');
+        });
+    </script>
+</body>
+</html>
